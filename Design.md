@@ -26,6 +26,8 @@ type Component =
 
 ## Low-level API
 
+(Function level.)
+
 Then we can wrap the DOM, first with (inlinable) functions, but they can become templates in the future if required:
 
 ```nim
@@ -37,6 +39,8 @@ func detach(node: Node) =
 ```
 
 ## High-level API
+
+(Object level.)
 
 When this lower-level API is up and running with minimum requirements, we'll need an actual `hyperscript` implementation. This is a macro that writes code for a component. Both Svelte and Imba produce functions, so I think we should too. Imba produces a memoized render function, while Svelte produces creation, mount, detach, update functions, and maybe more. The nice thing with Imba is that calling render many times has almost zero-cost and only updates the component, but this function is, in general, more complicated than Svelte. As such, I think a hybrid approach is warranted, and a Nim approach would use common constructors and destructors:
 
@@ -78,6 +82,8 @@ c.create  # and mount, which compares a point in the DOM and attaches only what 
 ```
 
 ## Hyperscript API
+
+(Macro level.)
 
 This is the `h` macro, which lazyily checks its arguments and creates the code above. Things are inserted in update if they access identifiers. One thing to note is that it doesn't nest: `h` calls in arguments are reinterpreted, but other than that they behave the same (it's an implementation detail):
 
