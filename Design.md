@@ -69,9 +69,26 @@ func u(self) =
   d2.text(count)
 
 func d (self) =
-  # remove stuff, detach listeners
+  # Remove stuff, detach listeners
+  # Also called from destructor
 
 # Almost a CRUD interface ;)
 let c = initComponent(c, u, d)
 c.create  # and mount, which compares a point in the DOM and attaches only what is required
 ```
+
+## Hyperscript API
+
+This is the `h` macro, which lazyily checks its arguments and creates the code above. Things are inserted in update if they access identifiers. One thing to note is that it doesn't nest: `h` calls in arguments are reinterpreted, but other than that they behave the same (it's an implementation detail):
+
+```nim
+h(".container",
+  h("button", "+", onclick=(e: Event) => count += 1),
+  h("div", count),
+  h("button", "-", onclick=(e: Event) => count -= 1),
+)
+```
+
+Things to note:
+- the macro should not have huge logic code: delegate to runtime functions that can be made into templates if needed (after all I want to show DOM calls in the final code)
+- the main responsibility of the macro is checking its arguments and delegating work to other functions/templates, at most determining if the arguments depend on identifiers or not (are literal, are trivial, etc.), so that functions are called in the right place (at creation, at update, etc.)
