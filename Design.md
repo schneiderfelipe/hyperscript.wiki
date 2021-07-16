@@ -3,14 +3,24 @@ The present document describes the current concept that will be implemented in t
 ## Purpose
 
 There are a couple of requirements that drive the development of `hyperscript`:
-- it must be a zero-cost abstraction on top of the DOM
-- it must be simple and resemble writing plain HTML or Elm code
-- it must be unopinionated
-- it must be cheap to update a component
-- it must support events and scoped CSS
-- it must work on the server as a simple static page generator
+- zero-cost abstraction on top of the DOM
+- simple and resemble writing plain HTML or Elm code
+- unopinionated
+- cheap to update a component
+- support events and scoped CSS
+- work on the server as a simple static page generator
 
 From that, both Svelte and Imba are inspirations.
+
+**EDIT**:
+
+I recently created a library called [`xom`](https://github.com/schneiderfelipe/xom/) which is a low-level, multi-purpose XML-to-DOM compile-time converter.
+`xom` supports a simple but flexible callback system, so that all we have to worry about is understanding the input structure.
+For instance, [I made a JSX-like system *and* a simple example application in under 100 lines of useful code](https://github.com/schneiderfelipe/xom/blob/0fa0d14b09793c7a974a0cd582c4c50764048d72/examples/buttons/index.nim#L24).
+
+---
+
+**Old design proposal starts here**:
 
 ## Types
 
