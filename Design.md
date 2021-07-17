@@ -18,6 +18,25 @@ I recently created a library called [`xom`](https://github.com/schneiderfelipe/x
 `xom` supports a simple but flexible callback system, so that all we have to worry about is understanding the input structure.
 For instance, [I made a JSX-like system *and* a simple example application in under 100 lines of useful code](https://github.com/schneiderfelipe/xom/blob/0fa0d14b09793c7a974a0cd582c4c50764048d72/examples/buttons/index.nim#L24).
 
+Sketch (new):
+
+createElement refactoring
+- parse the first argument as a CSS selector
+- loop through the remaining arguments and apply a single function
+  - this function calls another function to detect the argument as
+    - attribute
+    - event
+    - node (element or text)
+    - collection of properties (i.e., attribute or event)
+    - collection of nodes
+  - based on the detection, different argument lists are populated in place
+  - for the case of collections, the same function is called recursively
+    - this allows perfect flattening of collections of collections of...
+  - in the end, all we do is delegate arguments to
+    - attr(...)
+    - append(...)
+    - on(...)
+
 ---
 
 **Old design proposal starts here**:
